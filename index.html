@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satvik Nagare | Graphics & Systems Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f7fa;
+  --panel: #ffffff;
+  --ink: #0e1a2b;
+  --muted: #566176;
+  --line: #dde1ea;
+  --blue: #2f5bff;
+  --blue-ink: #ffffff;
+  --t1: #e4e1ff; --t2: #d6f3e6; --t3: #ffe2d1; --t4: #d9ecff; --t5: #fdf0b8;
+  --head: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1220; --panel: #151d31; --ink: #edf1fa; --muted: #9ba7c0; --line: #27324d;
+    --blue: #8aa2ff; --blue-ink: #0c1220;
+    --t1: #2a2650; --t2: #17382e; --t3: #4a2e22; --t4: #1b3350; --t5: #463e17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1220; --panel: #151d31; --ink: #edf1fa; --muted: #9ba7c0; --line: #27324d;
+  --blue: #8aa2ff; --blue-ink: #0c1220;
+  --t1: #2a2650; --t2: #17382e; --t3: #4a2e22; --t4: #1b3350; --t5: #463e17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header .wrap { height: 60px; display: flex; align-items: center; justify-content: space-between; }
+.brand { font-family: var(--head); font-weight: 700; font-size: 20px; text-decoration: none; color: var(--ink); }
+header nav { display: flex; align-items: center; gap: 22px; }
+header nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; }
+header nav a:hover { color: var(--blue); }
+#themeBtn { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+
+.hero { padding: 84px 0 70px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: end; }
+.status { display: inline-block; background: var(--t2); border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 600; margin-bottom: 22px; }
+.hero h1 { font-family: var(--head); font-weight: 700; font-size: clamp(40px, 6.4vw, 78px); line-height: 1.04; letter-spacing: -0.02em; margin: 0; }
+.hero p { color: var(--muted); font-size: 18px; margin: 0 0 20px; }
+.hero .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 18px; border-radius: 999px; border: 2px solid var(--blue); color: var(--blue); }
+.pill.fill { background: var(--blue); color: var(--blue-ink); }
+
+section { padding: 56px 0 10px; border-top: 1px solid var(--line); }
+h2 { font-family: var(--head); font-weight: 700; font-size: 38px; margin: 0 0 8px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0 0 22px; max-width: 58ch; }
+.note { min-height: 28px; color: var(--muted); font-size: 15px; }
+.note button { background: none; border: none; color: var(--blue); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; margin-left: 6px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: opacity .2s; }
+.card.big { grid-column: 1 / -1; flex-direction: row; }
+.card.dim { opacity: .3; }
+.art { display: flex; align-items: center; justify-content: center; min-height: 190px; color: var(--ink); }
+.card.big .art { flex: 1.1; min-height: 300px; }
+.art svg { width: 130px; height: 130px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.card.big .art svg { width: 170px; height: 170px; }
+.info { padding: 22px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+.info h3 { font-family: var(--head); font-size: 24px; line-height: 1.2; margin: 0 0 6px; }
+.info .stack { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+.info .go { margin-top: auto; align-self: flex-start; background: var(--ink); color: var(--bg); border: none; border-radius: 999px; padding: 9px 18px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
+.focus { font-family: var(--body); font-size: 12px; font-weight: 700; background: var(--t5); color: #2a2200; border-radius: 6px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+
+/* case study dialog */
+dialog { border: none; border-radius: 22px; padding: 0; width: min(760px, 94vw); max-height: 90vh; background: var(--panel); color: var(--ink); }
+dialog::backdrop { background: rgba(10, 16, 30, .6); }
+dialog .top { padding: 34px 34px 22px; }
+dialog h3 { font-family: var(--head); font-size: 34px; line-height: 1.12; margin: 0 0 10px; }
+dialog h4 { font-family: var(--head); font-size: 20px; margin: 26px 0 8px; }
+dialog p { margin: 0; color: var(--muted); }
+dialog ul { margin: 0; padding-left: 20px; }
+dialog li { margin-bottom: 7px; }
+dialog .inner { padding: 0 34px 34px; }
+dialog .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+dialog .tools span { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 13px; font-size: 14px; }
+dialog .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+#closeBtn { position: absolute; top: 16px; right: 16px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+
+.skillgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 40px; }
+.skillgrid h3 { font-family: var(--head); font-size: 20px; margin: 0 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 5px 15px; font: inherit; font-size: 15px; cursor: pointer; }
+.chip:hover { border-color: var(--blue); }
+.chip.on { background: var(--blue); color: var(--blue-ink); border-color: var(--blue); }
+.chip.intro { border-style: dashed; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.list > div { padding: 13px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 14px; }
+.list > div:first-child { border-top: none; padding-top: 0; }
+.list small { display: block; color: var(--muted); font-size: 15px; }
+.list .yr { color: var(--muted); white-space: nowrap; }
+
+.contact { padding: 60px 0 70px; }
+.contact .mail { font-family: var(--head); font-weight: 700; font-size: clamp(26px, 5vw, 52px); text-decoration: none; word-break: break-word; }
+.contact .row { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; }
+.contact .row a { font-weight: 600; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding: 50px 0 44px; }
+  .grid, .skillgrid, .two { grid-template-columns: 1fr; }
+  .card.big { flex-direction: column; }
+  .card.big .art { min-height: 220px; }
+  header nav a.opt { display: none; }
+  dialog .top { padding: 28px 22px 18px; }
+  dialog .inner { padding: 0 22px 26px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Satvik Nagare</a>
+    <nav>
+      <a href="#work">Case studies</a>
+      <a href="#skills" class="opt">Skills</a>
+      <a href="#about" class="opt">About</a>
+      <a href="#contact">Contact</a>
+      <button id="themeBtn" type="button" aria-label="Switch light or dark theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <span class="status">Open to internships</span>
+      <h1>Graphics and systems developer who ships web apps too.</h1>
+    </div>
+    <div>
+      <p>Computer Engineering graduate (B.Tech, 2026). I work in C++ and OpenGL, practise CUDA, model in Blender, and build full-stack apps with LLM features.</p>
+      <div class="row">
+        <a class="pill fill" href="#work">View my work</a>
+        <a class="pill" href="mailto:satvikanagare42@gmail.com">Email me</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <h2>Case studies</h2>
+    <p class="sub">Open any project to read what I built and which tools I used.</p>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+      <a class="pill fill" href="https://github.com/Sattvic29" target="_blank" rel="noopener">GitHub</a>
+      <a class="pill" href="https://linkedin.com/in/satviknagare" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="pill" href="mailto:satvikanagare42@gmail.com">Email</a>
+    </div>
+    <div class="note" id="note"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="skills" style="margin-top:50px">
+    <h2>Skills</h2>
+    <p class="sub">Pick a skill to see which case studies use it. Dashed means introductory.</p>
+    <div class="skillgrid" id="skillgrid"></div>
+  </section>
+
+  <section id="about" style="margin-top:50px">
+    <h2>About</h2>
+    <p class="sub">I like debugging down at the systems level, and I’m now moving that habit into real-time graphics and GPU computing.</p>
+    <div class="two">
+      <div class="list">
+        <div><span><b>B.Tech, Computer Engineering</b><small>Vishwakarma Institute of Information Technology, Pune. CGPA 7.47</small></span><span class="yr">2022 – 2026</span></div>
+        <div><span><b>HSC 67.5%</b><small>K.V.N. Naik College, Nashik</small></span><span class="yr">2022</span></div>
+        <div><span><b>SSC 90%</b><small>New Maratha High School, Nashik</small></span><span class="yr">2020</span></div>
+      </div>
+      <div class="list">
+        <div><span><b>Real Time Rendering (RTR 7.0)</b><small>AstroMediComp</small></span><span class="yr">2026</span></div>
+        <div><span><b>HPP Seminar (CUDA & OpenCL)</b><small>AstroMediComp</small></span><span class="yr">2026</span></div>
+        <div><span><b>NEC’24 Basic Track</b><small>E-Cell, IIT Bombay</small></span><span class="yr">2025</span></div>
+        <div><span><b>Multi-OS Installation Seminar</b><small>AstroMediComp</small></span><span class="yr">2025</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" style="margin-top:50px">
+    <h2>Let’s talk</h2>
+    <a class="mail" href="mailto:satvikanagare42@gmail.com">satvikanagare42@gmail.com</a>
+    <div class="row">
+      <a href="tel:+919822617300">+91 9822617300</a>
+      <a href="https://github.com/Sattvic29" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/satviknagare" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<dialog id="study" aria-labelledby="studyTitle">
+  <button id="closeBtn" type="button" aria-label="Close case study">×</button>
+  <div class="top"><h3 id="studyTitle"></h3><p id="studyOverview"></p></div>
+  <div class="inner">
+    <h4>What I built</h4>
+    <ul id="studyPoints"></ul>
+    <h4>Tools</h4>
+    <div class="tools" id="studyTools"></div>
+    <div class="acts" id="studyActs"></div>
+  </div>
+</dialog>
+
+<script>
+var github = "https://github.com/Sattvic29";
+
+// small drawings for each card, all in one 100x100 box
+var art = {
+  cube: '<svg viewBox="0 0 100 100"><path d="M25 35 L60 35 L60 70 L25 70 Z M40 20 L75 20 L75 55 L40 55 Z M25 35 L40 20 M60 35 L75 20 M60 70 L75 55 M25 70 L40 55"/></svg>',
+  gpu: '<svg viewBox="0 0 100 100"><path d="M20 20h16v16H20zM42 20h16v16H42zM64 20h16v16H64zM20 42h16v16H20zM42 42h16v16H42zM64 42h16v16H64zM20 64h16v16H20zM42 64h16v16H42zM64 64h16v16H64z"/></svg>',
+  window: '<svg viewBox="0 0 100 100"><path d="M12 20h76v60H12zM12 36h76M22 28h.1M30 28h.1M38 28h.1M26 50h48M26 62h32"/></svg>',
+  braces: '<svg viewBox="0 0 100 100"><path d="M38 20c-10 0-12 6-12 14v8c0 6-4 8-10 8 6 0 10 2 10 8v8c0 8 2 14 12 14M62 20c10 0 12 6 12 14v8c0 6 4 8 10 8-6 0-10 2-10 8v8c0 8-2 14-12 14"/></svg>',
+  disk: '<svg viewBox="0 0 100 100"><path d="M12 30h76v14H12zM12 52h76v14H12zM12 74h50v14H12zM28 30v14M52 52v14"/></svg>'
+};
+
+// fill in live / code with your real project URLs, empty ones are hidden
+var projects = [
+  { name: "Real-Time 3D Graphics Programs", art: "cube", tint: "--t1", featured: true,
+    stack: ["C++", "OpenGL", "FreeGLUT", "3D transformations"],
+    overview: "Programs written for the Real-Time Rendering (RTR 7.0) course at AstroMediComp, drawing 3D objects in real time.",
+    points: ["Built real-time 3D graphics programs in C++ with OpenGL and FreeGLUT.",
+             "Applied translation, rotation and scaling to draw and render 3D objects."],
+    live: "", code: github },
+  { name: "CUDA Assignments (HPP)", art: "gpu", tint: "--t4", featured: true,
+    stack: ["C++", "CUDA", "OpenCL"],
+    overview: "Exercises from the HPP (CUDA & OpenCL) training at AstroMediComp, focused on running work in parallel on the GPU.",
+    points: ["Wrote CUDA programs while practising GPU parallel programming."],
+    live: "", code: github },
+  { name: "Healthcare Symptom Checker", art: "window", tint: "--t2",
+    stack: ["JavaScript", "Groq LLM API", "Vercel"],
+    overview: "A web app where you describe symptoms in plain text and get a structured analysis written by an LLM through the Groq API.",
+    points: ["Built and deployed the app on Vercel.",
+             "Added example queries, copy and save actions, and a recent-queries history.",
+             "Used prompt structuring and response parsing to keep the output consistent."],
+    live: "", code: "" },
+  { name: "Second Brain (Notes App)", art: "window", tint: "--t3",
+    stack: ["Next.js", "React", "Vercel"],
+    overview: "A personal notes app where you add notes and find them again later.",
+    points: ["Built it in Next.js and React.",
+             "Four sort modes: newest, oldest, A–Z and Z–A.",
+             "A loading state shows while notes are fetched."],
+    live: "", code: "" },
+  { name: "InventoryPilot", art: "window", tint: "--t5",
+    stack: ["Full Stack", "REST APIs", "Vercel"],
+    overview: "An inventory management web app with a separately deployed frontend and backend.",
+    points: ["Users can add, edit, delete and view stock items."],
+    live: "", code: "" },
+  { name: "Food Product Explorer", art: "window", tint: "--t2",
+    stack: ["JavaScript", "REST APIs", "Vercel"],
+    overview: "A web app to search and explore food products using a public food-product API.",
+    points: ["Fetches product data from the API.", "Shows the details of each item."],
+    live: "", code: "" },
+  { name: "C Programming Assignments", art: "braces", tint: "--t1",
+    stack: ["C", "Git"],
+    overview: "My core C practice, kept in a GitHub repository.",
+    points: ["14 upload sets of assignments.",
+             "Includes array handling, for example converting a 2D array to 1D."],
+    live: "", code: github },
+  { name: "Multi-OS Boot and Virtualization Lab", art: "disk", tint: "--t4",
+    stack: ["Linux", "GRUB", "BIOS/UEFI", "Virtual Machines"],
+    overview: "A systems lab on booting several operating systems from one disk and running others in virtual machines.",
+    points: ["Set up one disk to boot Windows, Ubuntu, openSUSE, OpenIndiana and PC-BSD, planning MBR primary, extended and logical partitions with GParted.",
+             "Controlled which OS boots with the boot flag (GParted, fdisk) and chainloader entries in Ubuntu GRUB (40_custom, update-grub2). Installed openSUSE’s GRUB on its own partition so it would not overwrite the existing bootloader.",
+             "Built VirtualBox VMs (Fedora Workstation, Windows Server 2019) and made bootable USB installers with Rufus and Fedora Media Writer."],
+    live: "", code: "" }
+];
+
+var skillGroups = [
+  { title: "Languages", items: ["C", "C++", "JavaScript"] },
+  { title: "Graphics and GPU", items: ["OpenGL", "FreeGLUT", "3D transformations", "Blender", "CUDA", "OpenCL"], intro: ["CUDA", "OpenCL"] },
+  { title: "Web and APIs", items: ["Next.js", "React", "REST APIs", "Groq LLM API", "Vercel", "Full Stack"] },
+  { title: "Tools and systems", items: ["Git", "Linux", "GRUB", "BIOS/UEFI", "Virtual Machines"] }
+];
+
+var activeSkill = null;
+var dlg = document.getElementById("study");
+
+function drawProjects() {
+  var grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  var matches = projects.filter(function (p) { return p.stack.indexOf(activeSkill) !== -1; }).length;
+
+  projects.forEach(function (p, n) {
+    var card = document.createElement("article");
+    card.className = "card" + (n === 0 ? " big" : "");
+    if (activeSkill && matches > 0 && p.stack.indexOf(activeSkill) === -1) card.className += " dim";
+
+    var a = document.createElement("div");
+    a.className = "art";
+    a.style.background = "var(" + p.tint + ")";
+    a.innerHTML = art[p.art];
+
+    var info = document.createElement("div");
+    info.className = "info";
+    var h = document.createElement("h3");
+    h.textContent = p.name;
+    if (p.featured) {
+      var f = document.createElement("span");
+      f.className = "focus";
+      f.textContent = "current focus";
+      h.appendChild(f);
+    }
+    var st = document.createElement("p");
+    st.className = "stack";
+    st.textContent = p.stack.join(", ");
+    var b = document.createElement("button");
+    b.className = "go";
+    b.type = "button";
+    b.textContent = "Read case study";
+    b.onclick = function () { openStudy(p); };
+
+    info.appendChild(h);
+    info.appendChild(st);
+    info.appendChild(b);
+    card.appendChild(a);
+    card.appendChild(info);
+    grid.appendChild(card);
+  });
+
+  var note = document.getElementById("note");
+  note.innerHTML = "";
+  if (activeSkill) {
+    note.textContent = matches > 0
+      ? "Showing case studies that use " + activeSkill + "."
+      : activeSkill + " is part of my toolkit. A project featuring it is coming soon.";
+    var c = document.createElement("button");
+    c.textContent = "Clear";
+    c.onclick = function () { pickSkill(null); };
+    note.appendChild(c);
+  }
+}
+
+function openStudy(p) {
+  document.getElementById("studyTitle").textContent = p.name;
+  document.getElementById("studyOverview").textContent = p.overview;
+  var ul = document.getElementById("studyPoints");
+  ul.innerHTML = "";
+  p.points.forEach(function (t) {
+    var li = document.createElement("li");
+    li.textContent = t;
+    ul.appendChild(li);
+  });
+  var tools = document.getElementById("studyTools");
+  tools.innerHTML = "";
+  p.stack.forEach(function (t) {
+    var s = document.createElement("span");
+    s.textContent = t;
+    tools.appendChild(s);
+  });
+  var acts = document.getElementById("studyActs");
+  acts.innerHTML = "";
+  if (p.live) acts.innerHTML += '<a class="pill fill" href="' + p.live + '" target="_blank" rel="noopener">Live demo</a>';
+  if (p.code) acts.innerHTML += '<a class="pill" href="' + p.code + '" target="_blank" rel="noopener">Code</a>';
+  dlg.showModal();
+}
+document.getElementById("closeBtn").onclick = function () { dlg.close(); };
+dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+function drawSkills() {
+  var grid = document.getElementById("skillgrid");
+  grid.innerHTML = "";
+  skillGroups.forEach(function (g) {
+    var d = document.createElement("div");
+    var h = document.createElement("h3");
+    h.textContent = g.title;
+    var chips = document.createElement("div");
+    chips.className = "chips";
+    g.items.forEach(function (name) {
+      var c = document.createElement("button");
+      c.type = "button";
+      c.className = "chip";
+      if (g.intro && g.intro.indexOf(name) !== -1) c.className += " intro";
+      if (name === activeSkill) c.className += " on";
+      c.textContent = name;
+      c.setAttribute("aria-pressed", name === activeSkill ? "true" : "false");
+      c.onclick = function () { pickSkill(name === activeSkill ? null : name); };
+      chips.appendChild(c);
+    });
+    d.appendChild(h);
+    d.appendChild(chips);
+    grid.appendChild(d);
+  });
+}
+
+function pickSkill(name) {
+  activeSkill = name;
+  drawSkills();
+  drawProjects();
+  if (name) document.getElementById("work").scrollIntoView();
+}
+
+document.getElementById("themeBtn").onclick = function () {
+  var root = document.documentElement;
+  var bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+  root.setAttribute("data-theme", bg === "#0c1220" ? "light" : "dark");
+};
+
+drawSkills();
+drawProjects();
+</script>
+</body>
+</html>
